@@ -1,0 +1,791 @@
+# HIRE FLOW AI — COMMUNICATION WORKSPACE UPGRADE + COMPLETE 14-MODULE INTEGRATION AND PRODUCTION AUDIT
+
+## PROJECT CONTEXT
+
+The existing HireFlow AI application has already been upgraded with 14 enterprise recruitment modules.
+
+The application uses:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Node.js
+- Express
+- Supabase PostgreSQL
+- Supabase Auth
+- Supabase Storage
+- Gemini API
+- Recharts
+- Framer Motion
+- Lucide React or Phosphor Icons
+
+Preserve the existing architecture and all working functionality.
+
+This task has TWO major objectives:
+
+1. Upgrade and complete the Communication / Email Drafts workspace according to the provided screenshot.
+2. Perform a complete end-to-end integration and production-readiness audit of all 14 modules.
+
+Do not rebuild the application from scratch.
+
+Do not remove existing modules, APIs, database integrations, authentication, parsing logic or working functionality.
+
+Do not introduce Firebase or another database.
+
+---
+
+# PART 1 — COMMUNICATION WORKSPACE REDESIGN
+
+## 1. Design objective
+
+Upgrade the existing Communication page into a professional enterprise recruitment email management workspace.
+
+Use the provided screenshot as the layout reference.
+
+The design should combine:
+- Enterprise SaaS simplicity.
+- Professional recruiter workflows.
+- Modern AI workspace interactions.
+- Clean typography.
+- Clear content hierarchy.
+- Consistent spacing.
+- Responsive layouts.
+
+Maintain the existing HireFlow AI design system.
+
+Use:
+- Background: #F8FAFC.
+- Cards: #FFFFFF.
+- Borders: #E2E8F0.
+- Primary accent: #4F46E5.
+- Primary hover: #4338CA.
+- Soft accent: #EEF2FF.
+- Font: Inter or Plus Jakarta Sans.
+- Lucide or Phosphor vector icons.
+
+Do not use emojis.
+
+## 2. Main page layout
+
+Create a responsive Communication workspace with the following structure.
+
+### A. Page header
+
+Display:
+
+Title: Communication & Email Drafts
+
+Description:
+Generate, edit, and store candidate email drafts across all eight recruitment templates.
+
+Include a visible information banner:
+
+"Drafts only: HireFlow AI does not send emails automatically. Copy and review every message before sending from your email client."
+
+Use an information icon and subtle blue background.
+
+### B. Email generation toolbar
+
+Create a clean horizontal form card containing:
+
+1. Candidate selector.
+2. Template Type selector.
+3. Tone selector.
+4. Generate Draft button.
+5. Optional context input.
+
+Candidate selector:
+- Load actual candidates from Supabase.
+- Display candidate name.
+- Display associated job title where available.
+- Search candidates.
+- Handle empty candidate lists.
+- Handle loading and error states.
+
+Template Type selector must include all eight templates:
+
+1. Interview Invitation.
+2. Shortlisting Notification.
+3. Initial Candidate Outreach.
+4. Follow-up Email.
+5. Interview Reminder.
+6. Rejection Email.
+7. Selection Notification.
+8. Offer-related Communication.
+
+Tone selector:
+- Professional.
+- Friendly.
+- Formal.
+- Concise.
+- Warm and Encouraging.
+
+Optional context:
+Allow recruiters to provide additional instructions.
+
+Example:
+"Schedule a panel interview with the engineering lead next Tuesday."
+
+The optional context must influence the generated email without overriding verified candidate or job information.
+
+### C. Generate Draft functionality
+
+The Generate Draft button must perform a real backend operation.
+
+Workflow:
+
+1. Validate candidate selection.
+2. Validate template type.
+3. Validate tone.
+4. Retrieve candidate information from Supabase.
+5. Retrieve associated job information.
+6. Retrieve relevant recruitment context.
+7. Send validated context to the Gemini backend endpoint.
+8. Generate a structured email draft.
+9. Validate the AI response.
+10. Display the generated result.
+11. Allow editing and saving.
+
+Do not generate fabricated candidate information.
+
+If information is unavailable, omit it or use a clearly editable placeholder.
+
+Never invent:
+- Interview dates.
+- Interview times.
+- Salary figures.
+- Offer amounts.
+- Company information.
+- Job requirements.
+- Candidate achievements.
+
+Do not create false commitments on behalf of the recruiter.
+
+### D. Loading and error handling
+
+During generation:
+- Show a loading skeleton.
+- Disable duplicate submissions.
+- Show an appropriate generating state.
+- Preserve the selected candidate and form values.
+- Handle Gemini API errors.
+- Handle network failures.
+- Provide retry functionality.
+
+Do not display a successful result when generation fails.
+
+---
+
+# PART 2 — GENERATED EMAIL EDITOR
+
+After successful generation, display the generated draft in the main workspace.
+
+The editor must include:
+
+### Email header
+
+- Selected candidate.
+- Email recipient, when a verified email exists.
+- Associated job.
+- Template type.
+- Selected tone.
+- Draft status.
+
+### Editable email fields
+
+- Subject.
+- Email body.
+
+The recruiter must be able to edit both fields.
+
+Support:
+- Text editing.
+- Copy subject.
+- Copy complete email.
+- Regenerate complete email.
+- Regenerate subject.
+- Regenerate body.
+- Save draft.
+- Delete draft.
+- Cancel unsaved changes.
+
+Do not overwrite manually edited content during regeneration without confirmation.
+
+### Email quality
+
+Every generated email must:
+- Use professional language.
+- Address the candidate appropriately.
+- Refer to the correct job.
+- Maintain the selected tone.
+- Avoid discriminatory language.
+- Avoid unsupported claims.
+- Avoid misleading statements.
+- Be grammatically correct.
+- Be suitable for actual recruiter use.
+
+---
+
+# PART 3 — SAVED EMAIL DRAFT MANAGEMENT
+
+Preserve the saved drafts panel shown in the screenshot.
+
+Create a left-side saved drafts list and a right-side email editor/preview area.
+
+### Saved drafts list
+
+Display:
+- Candidate name.
+- Email subject.
+- Template type.
+- Associated job.
+- Creation date.
+- Last updated date.
+- Draft status.
+
+Include:
+- Search drafts.
+- Filter by template.
+- Filter by candidate.
+- Sort by recent.
+- Open saved draft.
+- Delete saved draft.
+
+Show the actual number of saved drafts.
+
+When there are no drafts, display a professional empty state:
+
+"No saved email drafts yet."
+
+### Draft persistence
+
+Save drafts in Supabase.
+
+Drafts must remain available after:
+- Page refresh.
+- Logout and login.
+- Browser restart.
+- Navigation to another module.
+
+Use the authenticated recruiter as the owner of each draft.
+
+Implement proper RLS.
+
+Prevent one recruiter from accessing another recruiter's drafts.
+
+### Recommended draft data structure
+
+Inspect existing database tables first.
+
+Reuse existing tables if available.
+
+If necessary, create or extend a suitable email_drafts table containing:
+
+- id.
+- recruiter_id.
+- candidate_id.
+- job_id.
+- template_type.
+- tone.
+- subject.
+- body.
+- optional_context.
+- status.
+- created_at.
+- updated_at.
+
+Add appropriate foreign keys, indexes and RLS policies.
+
+Do not create duplicate tables if an equivalent structure already exists.
+
+---
+
+# PART 4 — EMAIL ACTIONS AND REAL-WORLD LIMITATIONS
+
+Include the following actions:
+
+1. Copy Subject.
+2. Copy Email.
+3. Edit Draft.
+4. Save Draft.
+5. Regenerate Draft.
+6. Delete Draft.
+7. Download as TXT.
+8. Open the recipient's email client through a properly encoded mailto link, when a valid email address exists.
+
+Important:
+
+HireFlow AI currently generates and stores drafts only.
+
+Do not claim automatic email delivery.
+
+Do not display "Email sent" unless an actual authorized email provider integration has been implemented and verified.
+
+Keep the information banner visible:
+
+"Drafts only: HireFlow AI does not send emails automatically. Copy and review every message before sending from your email client."
+
+---
+
+# PART 5 — OPTIONAL COMMUNICATION ENHANCEMENTS
+
+Where practical, implement:
+
+### A. Email history
+
+Show all drafts associated with a candidate.
+
+### B. Email version history
+
+Preserve previous versions when a recruiter edits and regenerates an existing draft.
+
+### C. Personalization
+
+Use verified information from:
+- Candidate profile.
+- Resume extraction.
+- Job description.
+- Recruitment stage.
+- Interview information.
+
+### D. Template management
+
+Allow recruiters to select and reuse professional email templates.
+
+### E. Preview
+
+Provide a clean preview of the complete email before copying.
+
+### F. Accessibility
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible form labels.
+- Appropriate contrast.
+- Responsive controls.
+
+---
+
+# PART 6 — COMPLETE 14-MODULE VERIFICATION
+
+Now inspect and test all existing modules.
+
+Do not assume that implementation means functionality is verified.
+
+### Module 1 — Dashboard and Analytics
+
+Verify:
+- KPI calculations.
+- Recruitment funnel.
+- Score distribution.
+- Job-wise analytics.
+- Conversion rates.
+- Upcoming interviews.
+- Pending actions.
+- Recent activity.
+- CSV export.
+
+All analytics must use real database data.
+
+### Module 2 — Authentication
+
+Verify:
+- Registration.
+- Login.
+- Email verification.
+- Password reset.
+- Password updates.
+- Session persistence.
+- Logout.
+- Protected routes.
+- Recruiter ownership.
+
+### Module 3 — Job Management
+
+Verify:
+- Create.
+- Edit.
+- Save draft.
+- Publish.
+- Pause.
+- Close.
+- Reopen.
+- Duplicate.
+- Delete.
+- Candidate associations.
+
+### Module 4 — Bulk Resume Upload
+
+Verify:
+- PDF upload.
+- DOCX upload.
+- Multiple files.
+- Drag and drop.
+- File manager opening.
+- File validation.
+- Duplicate detection.
+- Upload progress.
+- Cancel upload.
+- Retry upload.
+- Secure storage.
+
+### Module 5 — Resume Parsing
+
+Verify actual extraction of:
+- Candidate name.
+- Email.
+- Phone.
+- Education.
+- Experience.
+- Skills.
+- Projects.
+- Certifications.
+- Achievements.
+- Relevant links.
+
+Test different document formats and incomplete resumes.
+
+### Module 6 — AI Resume Screening
+
+Verify:
+- Job-specific analysis.
+- Evidence-backed strengths.
+- Skill gaps.
+- Experience relevance.
+- Qualifications.
+- AI explanations.
+- Confidence warnings.
+- Human review.
+
+### Module 7 — Candidate Scoring
+
+Verify:
+- Six scoring criteria.
+- Configurable weights.
+- Weighted score calculation.
+- Score explanations.
+- Ranking.
+- Filtering.
+- Sorting.
+- Deterministic results.
+
+### Module 8 — Candidate Intelligence
+
+Verify:
+- Candidate profile.
+- Resume preview.
+- Score breakdown.
+- Skills.
+- Experience.
+- Recruiter notes.
+- Activity history.
+- Candidate actions.
+
+### Module 9 — Candidate Comparison
+
+Verify:
+- Multiple candidate selection.
+- Side-by-side comparison.
+- Score comparison.
+- Skills comparison.
+- Experience comparison.
+- Evidence comparison.
+
+### Module 10 — JD Generator
+
+Verify:
+- Job information input.
+- Gemini generation.
+- Editing.
+- Preview.
+- Saving.
+- Copying.
+- Exporting.
+- No invented company information.
+
+### Module 11 — Platform Recommendations
+
+Verify all seven platforms:
+
+1. LinkedIn.
+2. Naukri.
+3. Indeed.
+4. Internshala.
+5. Wellfound.
+6. Foundit.
+7. Glassdoor.
+
+Check:
+- Role relevance.
+- Location relevance.
+- Experience level.
+- Employment type.
+- Audience.
+- Recommendation reasoning.
+- Verified official links.
+- Pricing accuracy when available.
+
+Do not claim automatic publishing without a verified API integration.
+
+### Module 12 — Recruitment Pipeline
+
+Verify all seven stages:
+
+1. Uploaded.
+2. Analyzed.
+3. Shortlisted.
+4. Interview Scheduled.
+5. Interview Completed.
+6. Selected.
+7. Rejected.
+
+Test:
+- Kanban.
+- Drag and drop.
+- Table view.
+- Status persistence.
+- Stage history.
+- Rejection reasons.
+- Search and filters.
+
+### Module 13 — Interview Assistant
+
+Verify:
+- All ten question categories.
+- Question generation.
+- Difficulty.
+- Expected answers.
+- Evaluation criteria.
+- Follow-up questions.
+- Editing.
+- Saving.
+- Copying.
+- TXT export.
+
+### Module 14 — Communication
+
+Verify:
+- Candidate selection.
+- Eight email templates.
+- Tone selection.
+- Optional context.
+- Gemini generation.
+- Editable subject.
+- Editable body.
+- Saving.
+- Loading saved drafts.
+- Draft search.
+- Draft deletion.
+- Copy actions.
+- Database persistence.
+- Recruiter ownership.
+- No false email-sent status.
+
+---
+
+# PART 7 — SUPABASE DATABASE AND SECURITY AUDIT
+
+The application must use Supabase only.
+
+Inspect migrations 0001, 0002 and 0003.
+
+Verify:
+- All expected tables.
+- Foreign keys.
+- Indexes.
+- Constraints.
+- Database functions.
+- Triggers.
+- Updated-at handling.
+- RLS policies.
+- Storage permissions.
+- PostgREST schema cache.
+
+Test actual INSERT, SELECT, UPDATE and DELETE operations using authorized test accounts.
+
+Check the logical entities:
+
+- profiles.
+- jobs.
+- candidates.
+- resumes.
+- candidate analyses.
+- candidate scores.
+- interviews.
+- interview feedback.
+- notifications.
+- audit_logs.
+- job_templates.
+- email drafts.
+- platform recommendations.
+
+Reuse existing structures where possible.
+
+Verify recruiter-level data isolation.
+
+Never expose:
+- SUPABASE_SERVICE_ROLE_KEY.
+- GEMINI_API_KEY.
+- Private resume URLs.
+- Sensitive candidate information.
+
+Ensure all privileged operations happen server-side.
+
+---
+
+# PART 8 — GEMINI AND BACKEND INTEGRATION
+
+Inspect every existing Gemini endpoint.
+
+Verify:
+- Resume extraction.
+- Resume analysis.
+- Candidate explanations.
+- Job description generation.
+- Platform recommendations.
+- Interview question generation.
+- Email draft generation.
+
+Implement appropriate:
+- Zod validation.
+- Structured JSON output.
+- Error handling.
+- Timeout handling.
+- Retry limits.
+- Rate-limit handling.
+- Logging.
+- Safe failure recovery.
+
+Never use random or fabricated AI results.
+
+If Gemini is unavailable, display a clear error and allow a retry.
+
+Do not lose saved recruiter data when an AI request fails.
+
+---
+
+# PART 9 — SAMPLE DEMO PIPELINE
+
+Run the complete real demo pipeline.
+
+1. Create or reuse a demo job.
+2. Upload four real PDF resumes.
+3. Store them in Supabase Storage.
+4. Extract their information.
+5. Run Gemini analysis.
+6. Calculate deterministic match scores.
+7. Save candidate records.
+8. Rank candidates.
+9. Update candidate statuses.
+10. Refresh analytics.
+11. Display evidence-backed recommendations.
+
+Verify each stage independently.
+
+Prevent duplicate records when the demo is rerun.
+
+Do not use fake PDF results or hardcoded candidate scores.
+
+---
+
+# PART 10 — FRONTEND AND RESPONSIVENESS
+
+Verify the entire application.
+
+Check:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Test:
+- Navigation.
+- Sidebar.
+- Mobile drawer.
+- Search.
+- Filters.
+- Tables.
+- Charts.
+- Forms.
+- Modals.
+- Drawers.
+- Buttons.
+- Loading skeletons.
+- Empty states.
+- Error states.
+
+The dashboard navigation must remain stable while the selected page content scrolls.
+
+Prevent horizontal overflow.
+
+Ensure the Communication workspace adapts correctly to smaller screens.
+
+---
+
+# PART 11 — FINAL TESTING
+
+Execute:
+
+1. TypeScript compilation.
+2. Production build.
+3. Lint checks.
+4. API endpoint tests.
+5. Database integration tests.
+6. Authentication tests.
+7. Resume upload tests.
+8. Parsing tests.
+9. Gemini integration tests.
+10. Communication draft tests.
+11. Recruitment workflow tests.
+12. Responsive UI tests.
+13. Refresh and routing tests.
+14. RLS and security tests.
+
+Do not report a test as successful unless it was actually performed.
+
+---
+
+# PART 12 — FINAL IMPLEMENTATION REPORT
+
+Provide a detailed report with:
+
+1. Communication page changes.
+2. Screenshot layout implementation status.
+3. Email generation workflow.
+4. Eight template verification results.
+5. Saved drafts persistence.
+6. Database migration changes.
+7. All 14 module statuses.
+8. Bugs fixed.
+9. Gemini integration results.
+10. Supabase verification results.
+11. RLS and security results.
+12. Demo pipeline results.
+13. Production build results.
+14. Responsive design results.
+15. Exact files changed.
+16. Remaining problems.
+17. Manual configuration required.
+
+Use only these statuses:
+
+- PASS — Actually tested and successful.
+- PARTIAL — Implemented but not completely verified.
+- FAIL — Tested and unsuccessful.
+- NOT IMPLEMENTED — Missing.
+- BLOCKED — Requires external credentials, configuration or authorization.
+
+For every failure, provide the actual error and a concrete fix.
+
+## FINAL INSTRUCTION
+
+Do not stop after improving the Communication page.
+
+Complete the Communication workspace and verify its integration with the existing candidate, job, Gemini and Supabase systems.
+
+Then audit all 14 modules and the complete recruitment workflow.
+
+Preserve existing working code, repair confirmed problems incrementally, and do not introduce mock functionality.
+
+The final objective is a reliable enterprise-grade AI recruitment platform with real database persistence, explainable AI, secure candidate management and professional recruiter workflows.

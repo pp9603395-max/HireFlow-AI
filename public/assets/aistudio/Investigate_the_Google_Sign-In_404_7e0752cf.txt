@@ -1,0 +1,28 @@
+Investigate the Google Sign-In 404 error in the existing HireFlow AI application.
+
+Context:
+- Supabase is the only database and authentication provider.
+- The email draft schema has been verified.
+- Migration 006 (Mail Security) executed successfully.
+- Gmail sending and Google Sign-In must remain separate integrations.
+
+Inspect:
+1. Google Sign-In button implementation.
+2. Supabase `signInWithOAuth` implementation.
+3. Google OAuth provider configuration assumptions.
+4. `redirectTo` URL.
+5. Supabase callback URL handling.
+6. AuthPage and React Router configuration.
+7. Session detection after OAuth.
+8. Post-login navigation and protected route handling.
+9. Deployed application routing and refresh behavior.
+
+Identify the exact cause of the 404.
+
+Do not change the Gmail sending integration or database migrations.
+
+Do not replace the authentication system or rebuild the application.
+
+Implement only the necessary code corrections. If external Supabase or Google Cloud configuration is responsible, explain exactly what must be changed.
+
+Run build and routing tests. Report actual results and do not claim successful Google login without a real browser test.

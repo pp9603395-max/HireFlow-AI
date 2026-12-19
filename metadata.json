@@ -1,0 +1,6 @@
+{
+  "name": "HireFlow AI",
+  "description": "AI-powered HR recruiter workspace for bulk resume screening, transparent candidate scoring, JD generation, recruitment platform recommendations, and shortlist management backed by Supabase and Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

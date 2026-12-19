@@ -1,0 +1,186 @@
+# HIRE FLOW AI — PRODUCTION REFRESH, ROUTING AND DEPLOYMENT FIX
+
+Inspect and fix the existing HireFlow AI application so that refreshing any page after deployment never produces a 404 error, blank screen, server error, or lost application state.
+
+IMPORTANT:
+- Modify the existing project only.
+- Do not rebuild the application.
+- Do not remove any existing modules or functionality.
+- Preserve React, TypeScript, Vite, React Router, Express, Supabase and Gemini integrations.
+- Preserve the existing Gmail OAuth implementation.
+- Do not replace Supabase or introduce another database.
+
+## 1. FIX DIRECT URL ACCESS AND PAGE REFRESH
+
+Ensure all React Router routes work correctly when:
+
+- Opening the application homepage.
+- Refreshing the dashboard.
+- Refreshing the Communication page.
+- Refreshing Jobs, Candidates and Interviews pages.
+- Refreshing Analytics and Settings pages.
+- Opening a nested route directly from the browser address bar.
+- Opening a saved bookmark.
+- Using browser Back and Forward buttons.
+- Opening a route in a new browser tab.
+
+Every valid frontend route must return the React application entry point and render the correct page.
+
+## 2. EXPRESS SERVER SPA FALLBACK
+
+Inspect the existing server.ts configuration.
+
+Implement correct SPA fallback handling for production.
+
+Requirements:
+- Serve the Vite production build from the correct dist directory.
+- Return index.html for valid frontend navigation routes.
+- Do not return index.html for missing API endpoints.
+- Do not return index.html for missing JavaScript, CSS, image or other static assets.
+- Preserve all existing Express API routes.
+- Ensure API routes return proper JSON errors.
+- Ensure the Gmail OAuth callback continues working.
+- Prevent fallback middleware from intercepting API requests.
+- Configure middleware ordering correctly.
+
+Use the existing Express architecture instead of creating a second server.
+
+## 3. VITE BUILD CONFIGURATION
+
+Inspect vite.config.ts and package.json.
+
+Ensure:
+- Correct production build output directory.
+- Correct asset paths.
+- Correct base configuration.
+- Production assets load after refresh.
+- No broken relative asset URLs.
+- No development-only paths in production.
+
+Do not change the build system unnecessarily.
+
+## 4. REACT ROUTER CONFIGURATION
+
+Inspect the existing router implementation.
+
+Ensure:
+- Every existing route is registered.
+- Nested routes work correctly.
+- Protected routes preserve authentication checks.
+- Unauthenticated users are redirected to login.
+- Authenticated users can access authorized pages.
+- Unknown routes display a proper Not Found page.
+- After login, redirect the user to the intended page.
+- Browser refresh does not unnecessarily log users out.
+
+Do not weaken authentication to solve routing errors.
+
+## 5. SUPABASE AUTHENTICATION PERSISTENCE
+
+Verify that Supabase authentication sessions persist after:
+
+- Browser refresh.
+- Direct URL access.
+- Opening a new tab.
+- Temporary network disconnection.
+- Navigating between protected pages.
+
+Ensure:
+- Existing Supabase session persistence is correctly configured.
+- Auth initialization finishes before protected routes are evaluated.
+- Loading states are displayed during session restoration.
+- Token refresh is handled correctly.
+- Expired sessions are handled safely.
+- No redirect loops occur.
+
+Never store passwords or Supabase service-role keys in localStorage.
+
+## 6. DEPLOYMENT CONFIGURATION
+
+Inspect the actual deployment configuration and determine the hosting platform.
+
+If deploying as an Express application:
+- Configure the production server to serve the React build.
+- Ensure the server listens on the hosting provider's assigned PORT.
+- Bind to 0.0.0.0 where required.
+- Ensure production start scripts work.
+
+If deploying to Vercel or another static frontend host:
+- Configure the appropriate SPA rewrite rules.
+- Route frontend navigation requests to index.html.
+- Keep API requests directed to their actual backend.
+- Do not apply blanket rewrites that break API endpoints or static assets.
+
+Do not add deployment configurations for unrelated hosting platforms unnecessarily.
+
+## 7. ERROR HANDLING
+
+Add appropriate handling for:
+- 404 frontend routes.
+- 500 server errors.
+- Failed API requests.
+- Supabase connection errors.
+- Authentication initialization failures.
+- Missing static assets.
+- Network interruptions.
+
+Display user-friendly error pages rather than blank screens.
+
+## 8. TESTING REQUIREMENTS
+
+Run actual production build and test the following:
+
+1. Open the homepage.
+2. Open /dashboard directly.
+3. Refresh /dashboard.
+4. Open /communication directly.
+5. Refresh /communication.
+6. Open /jobs directly.
+7. Refresh /jobs.
+8. Open /candidates directly.
+9. Refresh /candidates.
+10. Open /interviews directly.
+11. Refresh /interviews.
+12. Open /analytics directly.
+13. Refresh /analytics.
+14. Test browser Back and Forward navigation.
+15. Test an unknown URL and verify the Not Found page.
+16. Test an invalid API URL and verify a JSON 404 response.
+17. Test a missing JavaScript asset and verify it does not return index.html.
+18. Test authenticated route access.
+19. Test unauthenticated route protection.
+20. Test Gmail OAuth callback routing.
+
+Use the actual routes discovered in the existing project. Do not invent routes or silently skip existing ones.
+
+## 9. PRODUCTION VERIFICATION
+
+After making changes:
+- Run TypeScript checks.
+- Run the production build.
+- Start the production server.
+- Test direct URL access.
+- Test page refresh.
+- Check browser console errors.
+- Check server logs.
+- Verify Supabase authentication persistence.
+- Verify existing API endpoints still work.
+
+Provide a report containing:
+1. Root cause of refresh errors.
+2. Files modified.
+3. Routing changes.
+4. Express fallback changes.
+5. Deployment configuration changes.
+6. Build and TypeScript results.
+7. Actual refresh testing results.
+8. Any remaining deployment limitations.
+
+IMPORTANT:
+Do not claim the refresh issue is fixed just because the build succeeds.
+
+FINAL OBJECTIVE:
+
+HireFlow AI must behave like a properly deployed production SaaS application. Users must be able to refresh any valid page, open direct links, bookmark pages and navigate between modules without receiving 404 errors or losing their authenticated session.
+
+Preserve all existing 14 modules, Gmail integration, Communication workspace, Supabase database and recruiter data.

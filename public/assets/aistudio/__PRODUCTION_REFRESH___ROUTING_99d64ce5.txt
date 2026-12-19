@@ -1,0 +1,180 @@
+# PRODUCTION REFRESH & ROUTING — IMPLEMENTATION, FIXES AND FULL VERIFICATION
+
+Work directly on the existing HireFlow AI codebase. Treat the Production Refresh & Routing specification and the findings below as mandatory requirements.
+
+**IMPORTANT:** Do not provide another read-only analysis. Implement the required fixes in the existing project, run the relevant tests, and verify the actual behavior. Do not rebuild the application or remove existing functionality.
+
+## 1. Fix unmatched API routes
+
+File: `server.ts`
+
+Current issue:
+- Unmatched `/api/*` requests return `200 text/html` in development.
+- Production does not have a proper JSON 404 handler for unknown API endpoints.
+
+Required implementation:
+- Add an API-specific not-found handler.
+- Any unknown `/api/*` endpoint must return HTTP `404`.
+- Response must be valid JSON, for example:
+
+{
+  "success": false,
+  "error": "API endpoint not found"
+}
+
+- API requests must never receive the frontend `index.html`.
+- Preserve all existing valid API routes, authentication middleware, Gmail OAuth routes, Supabase integration and other backend functionality.
+- Ensure API errors use appropriate HTTP status codes and JSON responses.
+
+## 2. Fix missing static asset handling
+
+File: `server.ts`
+
+Current issue:
+- Missing assets such as `/assets/missing-bundle-xyz.js` return `200 text/html` in development and production.
+
+Required implementation:
+- Missing JavaScript, CSS, image, font, source map and other static asset requests must return HTTP `404`.
+- Never return `index.html` for a missing static asset.
+- Preserve correct MIME types for existing assets.
+- Ensure the Vite development middleware and production static-file middleware behave consistently.
+- Do not break valid assets, lazy-loaded chunks, favicon, or application entry files.
+
+## 3. Implement a dedicated frontend 404 page
+
+File: `src/App.tsx` and related routing components.
+
+Current issue:
+- Unknown frontend routes redirect to `/`.
+- There is no dedicated Not Found page.
+
+Required implementation:
+- Create a proper, responsive `NotFoundPage` component.
+- Display a clear `404` heading, "Page Not Found" message and navigation actions.
+- Provide a button to return to the dashboard or home page.
+- Unknown frontend routes must display this page instead of silently redirecting to `/`.
+- Add an appropriate `/dashboard` route alias that opens the existing dashboard.
+- Do not create a duplicate dashboard implementation.
+- Preserve all existing routes, layouts, protected pages and navigation behavior.
+- Ensure the 404 page does not expose protected application content to unauthenticated users.
+
+## 4. Fix ProtectedRoute login return behavior
+
+File: `ProtectedRoute` implementation.
+
+Current issue:
+- Unauthenticated users are redirected to `/auth` without preserving their requested destination.
+
+Required implementation:
+- Use React Router's `useLocation()`.
+- When an unauthenticated user requests a protected route, redirect them to `/auth` with:
+
+`state={{ from: location }}`
+
+- After successful login, registration or supported authentication flow, return the user to the original requested destination.
+- If no previous destination exists, redirect to the normal authenticated landing page.
+- Prevent redirect loops.
+- Preserve Supabase authentication and existing session persistence.
+- Do not expose private page content before authentication completes.
+
+## 5. Production and development routing requirements
+
+Review the complete request-handling order in `server.ts`.
+
+Ensure the correct order and separation of:
+1. Existing API routes.
+2. API error handling and API 404 handling.
+3. Static asset serving.
+4. Frontend SPA fallback for valid frontend navigation.
+5. Final frontend 404 behavior.
+
+Requirements:
+- Do not let the SPA fallback intercept API requests.
+- Do not let the SPA fallback intercept missing asset requests.
+- Valid frontend routes must continue to load correctly.
+- Direct URL navigation and browser refresh must work.
+- `/dashboard` must resolve to the existing dashboard.
+- Unknown frontend paths must show the dedicated 404 page.
+- Development and production behavior must be consistent.
+
+## 6. Mandatory automated verification
+
+After implementing the fixes, run the available build, TypeScript, lint and test commands.
+
+Do not stop after a successful build. Test the actual HTTP responses and frontend routing behavior.
+
+Verify these cases:
+
+| Test | Expected result |
+|---|---|
+| Existing API endpoint | Correct existing response |
+| Unknown `/api/unknown-test` | HTTP 404 JSON |
+| Unknown API in development | HTTP 404 JSON |
+| Unknown API in production | HTTP 404 JSON |
+| Missing JS asset | HTTP 404 |
+| Missing CSS asset | HTTP 404 |
+| Missing image asset | HTTP 404 |
+| Existing JS/CSS assets | Load successfully |
+| Existing frontend route | Loads successfully |
+| Refresh on valid frontend route | Loads successfully |
+| `/dashboard` | Opens existing dashboard |
+| Unknown frontend route | Dedicated 404 page |
+| Unauthenticated protected route | Redirects to `/auth` |
+| Login after protected-route redirect | Returns to original destination |
+| Login without previous destination | Opens normal authenticated landing page |
+| Supabase session persistence | Continues working |
+| Gmail OAuth callback route | Remains functional |
+| Existing application modules | Remain functional |
+
+## 7. Regression protection
+
+Do not:
+- Replace the existing application with a new project.
+- Remove or simplify existing modules.
+- Replace Supabase with Firebase or another database.
+- Remove Gmail OAuth integration.
+- Modify working authentication behavior unnecessarily.
+- Disable security middleware.
+- Make tests pass by weakening assertions or hiding errors.
+- Return HTTP 200 for missing resources.
+- Use fake API responses or mocked production behavior.
+
+Preserve the existing HireFlow AI architecture and all working functionality.
+
+## 8. Final verification report
+
+After implementation, provide a detailed report with these sections:
+
+**A. Implementation**
+- Files changed.
+- Exact fixes implemented.
+- Any migration or environment changes, if genuinely required.
+
+**B. Build and Code Quality**
+- Production build.
+- TypeScript.
+- Lint.
+- Automated tests.
+
+**C. Routing Verification**
+- API routing.
+- Missing asset handling.
+- Frontend 404.
+- Dashboard alias.
+- ProtectedRoute return behavior.
+- Development and production refresh.
+
+**D. Regression Verification**
+- Supabase authentication.
+- Existing API endpoints.
+- Gmail OAuth.
+- Existing application modules.
+
+For every check, report exactly one of:
+- PASS — verified successfully with actual test evidence.
+- FAIL — tested and failed.
+- BLOCKED — could not be tested, with the reason.
+
+**Final acceptance criteria:** Every applicable test must be PASS. Do not claim completion if any required test remains FAIL or BLOCKED. If a test is blocked by unavailable credentials, deployment access or missing infrastructure, explain what is required to complete it rather than falsely reporting PASS.
+
+Implement the fixes first, then run the verification. Do not return only a plan or read-only findings.

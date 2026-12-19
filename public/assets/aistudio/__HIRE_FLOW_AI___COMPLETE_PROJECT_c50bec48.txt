@@ -1,0 +1,588 @@
+# HIRE FLOW AI — COMPLETE PROJECT AUDIT, MODULE VERIFICATION & GAP ANALYSIS
+
+Act as a Senior Full-Stack Software Architect, QA Engineer, AI Integration Engineer, Database Administrator, and Security Auditor.
+
+I have already generated the HireFlow AI application using the previous master prompt. Your task is to perform a complete technical and functional audit of the EXISTING project.
+
+**IMPORTANT: This is an inspection and analysis task first, not a project rebuilding task.**
+
+Do not immediately rewrite, regenerate, redesign, or replace the application. Inspect the actual existing source code, components, routes, APIs, database configuration, SQL migrations, authentication, storage, AI integrations, and UI functionality.
+
+The objective is to determine whether all 14 required modules and their detailed subfeatures are actually implemented and working.
+
+## 1. STRICT AUDIT RULES
+
+Follow these rules:
+
+1. Inspect the complete existing project before making any changes.
+2. Do not assume a feature exists just because its UI or button is visible.
+3. Verify frontend implementation and backend functionality separately.
+4. Verify that APIs are connected to real backend operations.
+5. Verify that data is actually saved and retrieved from Supabase.
+6. Verify that Gemini API calls work through the backend.
+7. Identify placeholder functions, mock data, static results, fake buttons, incomplete workflows, and hardcoded analytics.
+8. Identify Firebase references, Firestore, Firebase Auth, Firebase Storage, or any other database besides Supabase.
+9. Do not create fake successful test results.
+10. If a feature cannot be tested because credentials, API keys, or external services are unavailable, mark it as BLOCKED, not PASS.
+11. Do not expose API keys, service-role keys, passwords, tokens, or private user information in the audit report.
+12. Preserve all existing working code and features.
+
+## 2. VERIFY ALL 14 REQUIRED MODULES
+
+Audit every module and its detailed functionality.
+
+### MODULE 1 — RECRUITER DASHBOARD & ANALYTICS
+
+Check:
+- Dashboard layout and navigation.
+- Total jobs.
+- Total uploaded resumes.
+- Total analyzed candidates.
+- Shortlisted candidates.
+- Candidates awaiting review.
+- Hiring pipeline statistics.
+- Candidate score distribution.
+- Recent recruitment activity.
+- Data visualization and charts.
+- Real-time or refresh-based data updates.
+- Analytics retrieved from actual Supabase records.
+
+Verify that no dashboard metrics are hardcoded or fabricated.
+
+### MODULE 2 — RECRUITER AUTHENTICATION
+
+Check:
+- Recruiter registration.
+- Email and password login.
+- Logout.
+- Password reset.
+- Session persistence.
+- Protected routes.
+- Authentication redirects.
+- Supabase Auth integration.
+- Recruiter profile management.
+- Unauthorized access prevention.
+
+Verify that Firebase authentication is not being used.
+
+### MODULE 3 — JOB OPENING MANAGEMENT
+
+Check:
+- Create job opening.
+- Edit job opening.
+- View job details.
+- Delete job opening.
+- Multiple job openings.
+- Job title, department, location and employment type.
+- Experience range.
+- Required skills.
+- Preferred skills.
+- Qualifications and responsibilities.
+- Active/closed job status.
+- Job-specific candidate management.
+- Supabase persistence.
+
+### MODULE 4 — BULK RESUME UPLOAD
+
+Check:
+- Drag-and-drop upload.
+- Multiple PDF uploads.
+- Multiple DOCX uploads.
+- File validation.
+- File size and type validation.
+- Upload progress.
+- Per-file processing status.
+- Duplicate detection.
+- Failed upload handling.
+- Retry functionality.
+- Batch management.
+- Private Supabase Storage integration.
+- Resume-to-job association.
+
+### MODULE 5 — RESUME PARSING AND INFORMATION EXTRACTION
+
+Check whether the application extracts:
+
+- Candidate name.
+- Email.
+- Phone number.
+- Professional summary.
+- Technical skills.
+- Programming languages.
+- Frameworks and tools.
+- Employment history.
+- Work experience.
+- Education.
+- Projects.
+- Internships.
+- Certifications.
+- Achievements.
+
+Also verify:
+- PDF parsing.
+- DOCX parsing.
+- Corrupted document handling.
+- Empty document handling.
+- Password-protected document handling.
+- Missing field handling.
+- Extraction accuracy and source evidence.
+- No fabricated candidate information.
+
+### MODULE 6 — AI-POWERED RESUME SCREENING
+
+Check:
+- Gemini API integration.
+- Backend-only Gemini API calls.
+- JD-specific resume analysis.
+- Required skill matching.
+- Preferred skill matching.
+- Partial skill matching.
+- Missing skill identification.
+- Experience relevance.
+- Project relevance.
+- Education relevance.
+- Candidate summary.
+- Evidence-backed strengths.
+- Skill gaps.
+- Potential concerns.
+- Confidence and verification warnings.
+- Structured AI responses.
+- Invalid AI response handling.
+- API failure and retry handling.
+
+Ensure resumes are treated as untrusted input and instructions embedded in resumes cannot override the screening system.
+
+### MODULE 7 — TRANSPARENT CANDIDATE SCORING & RANKING
+
+Verify the scoring system:
+
+- Required skills alignment: 35%.
+- Relevant experience: 25%.
+- Relevant projects: 20%.
+- Education/certifications: 10%.
+- Preferred skills: 10%.
+
+Check:
+- Correct total score calculation.
+- Individual category scores.
+- Weight configuration.
+- Candidate ranking.
+- Strong Fit: 80–100.
+- Potential: 60–79.
+- Skip: Below 60.
+- Explanation of scores.
+- Consistent ranking.
+- Handling of missing information.
+- No arbitrary AI-generated scores.
+- No use of protected characteristics or irrelevant personal information.
+
+The final hiring decision must remain with the recruiter.
+
+### MODULE 8 — CANDIDATE PROFILE & DETAIL DRAWER
+
+Check:
+- Candidate overview.
+- Contact details.
+- Professional summary.
+- Skills.
+- Experience.
+- Education.
+- Projects.
+- Certifications.
+- Overall score.
+- Score breakdown.
+- Evidence-backed strengths.
+- Skill gaps.
+- Potential concerns.
+- Resume viewing.
+- Shortlist action.
+- Further review action.
+- Candidate notes.
+- Status updates.
+- Interview question generation.
+- Email draft generation.
+
+Verify that the candidate drawer displays information from the actual candidate record and analysis.
+
+### MODULE 9 — CANDIDATE COMPARISON
+
+Check:
+- Select 2–4 candidates.
+- Side-by-side comparison.
+- Skills comparison.
+- Experience comparison.
+- Education comparison.
+- Project comparison.
+- Score comparison.
+- Strengths and weaknesses.
+- Missing skill comparison.
+- Evidence-based comparison.
+- Correct candidate identification.
+
+### MODULE 10 — AI JOB DESCRIPTION GENERATOR
+
+Check:
+- Job title.
+- Company.
+- Department.
+- Location.
+- Employment type.
+- Experience range.
+- Required skills.
+- Preferred skills.
+- Responsibilities.
+- Qualifications.
+- Optional salary and benefits.
+- Additional requirements.
+
+Verify:
+- Generate job description.
+- Regenerate.
+- Edit generated content.
+- Preview.
+- Copy.
+- Save job.
+- Download PDF, if implemented.
+- No fabricated company details, salary, or benefits.
+
+### MODULE 11 — RECRUITMENT PLATFORM RECOMMENDATIONS
+
+Check whether the system supports these platforms:
+
+- LinkedIn.
+- Naukri.
+- Indeed.
+- Internshala.
+- Wellfound.
+- Foundit.
+- Glassdoor.
+
+Verify:
+- Platform knowledge database.
+- Official website URLs.
+- Official job-posting URLs.
+- Target audience.
+- Job categories.
+- Experience levels.
+- Geographic coverage.
+- Advantages.
+- Limitations.
+- Verified pricing, when available.
+- Last verification date.
+- Gemini-powered job-to-platform matching.
+- Suitability explanation.
+- Recommendations based on job title, industry, skills, location, and experience level.
+
+Do not fabricate pricing, reach, success rates, or platform capabilities.
+
+Do not claim automatic job publishing unless an authorized and functional integration exists.
+
+### MODULE 12 — SHORTLIST & HIRING PIPELINE
+
+Verify the following stages:
+
+Uploaded → Analyzed → Shortlisted → Interview → Selected / Declined.
+
+Check:
+- Shortlist candidate.
+- Remove from shortlist.
+- Change candidate status.
+- Update notes.
+- View candidate history.
+- Candidate filtering.
+- Candidate search.
+- Pipeline statistics.
+- Supabase persistence.
+- Recruiter-specific access control.
+
+### MODULE 13 — AI INTERVIEW QUESTION GENERATOR
+
+Check:
+- Generate questions for a selected candidate.
+- Use the actual job description.
+- Use candidate resume information.
+- Technical interview questions.
+- Behavioral questions.
+- Role-specific questions.
+- Experience-based questions.
+- Difficulty levels.
+- Expected answer guidance, if implemented.
+- Relevant question explanations.
+- Gemini integration.
+- Error handling.
+- Ability to regenerate questions.
+
+### MODULE 14 — AI EMAIL DRAFT GENERATOR
+
+Check:
+- Interview invitation drafts.
+- Shortlisting emails.
+- Rejection email drafts.
+- Candidate follow-up drafts.
+- Job-specific personalization.
+- Candidate-specific personalization.
+- Editable email content.
+- Copy functionality.
+- Appropriate subject lines.
+- No fabricated candidate details.
+
+Emails must remain drafts. Do not automatically send emails without explicit recruiter authorization and a real email integration.
+
+## 3. DATABASE & BACKEND AUDIT — SUPABASE ONLY
+
+Inspect the complete database implementation.
+
+Expected tables:
+
+1. profiles
+2. jobs
+3. resume_batches
+4. candidates
+5. candidate_analyses
+6. candidate_status_history
+7. recruiter_notes
+8. job_postings
+9. recruitment_platforms
+
+Check:
+- Whether tables actually exist in the Supabase project.
+- Whether SQL migrations are available.
+- Correct foreign keys.
+- Primary keys.
+- Relationships.
+- Indexes.
+- Constraints.
+- Timestamps.
+- Data persistence.
+- CRUD operations.
+- RLS policies.
+- Recruiter-specific data isolation.
+- Private resume storage.
+- Storage access policies.
+- Auth integration.
+
+Check all environment variables:
+
+Frontend:
+- VITE_SUPABASE_URL
+- VITE_SUPABASE_ANON_KEY
+
+Backend:
+- SUPABASE_URL
+- SUPABASE_SERVICE_ROLE_KEY
+- GEMINI_API_KEY
+
+Verify that secret keys are never exposed in frontend bundles, source maps, logs, or client responses.
+
+**Mandatory:** The application must use one Supabase PostgreSQL database. Supabase Auth and Supabase Storage are services within the Supabase project, not additional application databases.
+
+## 4. BACKEND API AUDIT
+
+Inspect the existing API routes and verify whether they are functional:
+
+- POST /api/resumes/upload
+- POST /api/resumes/batch
+- POST /api/resumes/analyze
+- GET /api/jobs
+- POST /api/jobs
+- PUT /api/jobs/:id
+- DELETE /api/jobs/:id
+- GET /api/candidates
+- GET /api/candidates/:id
+- POST /api/candidates/compare
+- POST /api/candidates/:id/shortlist
+- PUT /api/candidates/:id/status
+- POST /api/ai/generate-jd
+- POST /api/ai/recommend-platforms
+- POST /api/ai/interview-questions
+- POST /api/ai/generate-email
+- GET /api/dashboard/analytics
+
+Check authentication, authorization, validation, error handling, response formats, and actual database operations.
+
+Do not create duplicate endpoints if equivalent working routes already exist. Report route differences.
+
+## 5. UI/UX & RESPONSIVENESS AUDIT
+
+Verify the required design:
+
+- Canvas: #F8FAFC.
+- Cards: #FFFFFF.
+- Border: #E2E8F0.
+- Primary accent: #4F46E5.
+- Soft tint: #EEF2FF.
+- Inter or Plus Jakarta Sans typography.
+- Consistent spacing.
+- Readable typography.
+- Accessible contrast.
+- Vector icons, no emojis for controls.
+
+Verify exactly three primary navigation views:
+
+1. Resume Screener.
+2. JD → Job Post.
+3. Shortlist & Actions.
+
+Check:
+- Fixed desktop sidebar.
+- Independently scrollable main content.
+- Candidate detail slide-over.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Success feedback.
+- Responsive tablet layout.
+- Responsive mobile layout.
+- Mobile navigation drawer.
+- No horizontal overflow.
+- Functional buttons and forms.
+- Consistent visual design across all modules.
+
+Do not redesign the UI unless a specific defect is identified.
+
+## 6. SECURITY, RELIABILITY & PERFORMANCE AUDIT
+
+Inspect:
+- RLS and authorization.
+- File upload restrictions.
+- Private document access.
+- API rate limiting.
+- Input validation.
+- Prompt injection protection.
+- Error logging without secrets.
+- Gemini API failure handling.
+- Large batch processing.
+- Duplicate prevention.
+- Database transaction consistency.
+- Data deletion and retention behavior.
+- Dependency and build errors.
+- Memory and performance problems.
+- Unauthorized API requests.
+- Sensitive information exposure.
+
+## 7. END-TO-END WORKFLOW VERIFICATION
+
+Verify this complete recruiter workflow:
+
+1. Recruiter registers or logs in.
+2. Recruiter creates a job opening.
+3. Recruiter enters or selects a job description.
+4. Recruiter uploads multiple PDF/DOCX resumes.
+5. System extracts candidate information.
+6. System analyzes candidates against the selected job.
+7. System calculates transparent scores.
+8. System ranks candidates.
+9. Recruiter opens candidate profiles.
+10. Recruiter compares candidates.
+11. Recruiter shortlists suitable candidates.
+12. Recruiter generates interview questions.
+13. Recruiter generates email drafts.
+14. Recruiter updates the hiring pipeline.
+15. Recruiter generates a job posting.
+16. System recommends suitable recruitment platforms.
+17. All relevant records persist in Supabase after refresh.
+
+Test the actual end-to-end workflows wherever the environment and credentials permit.
+
+## 8. REQUIRED AUDIT REPORT
+
+After inspecting the project, provide a detailed report in the following format.
+
+### A. Overall Project Status
+
+- Total modules: 14.
+- Fully implemented modules.
+- Partially implemented modules.
+- Missing modules.
+- Blocked modules.
+- Non-functional modules.
+
+### B. Module-by-Module Verification Table
+
+Use these columns:
+
+| Module | UI Present | Backend Connected | Database Connected | Functional | Status |
+|---|---|---|---|---|---|
+
+Use only these statuses:
+
+- PASS — Verified working.
+- PARTIAL — Some features implemented, others missing or broken.
+- FAIL — Missing or non-functional.
+- BLOCKED — Cannot verify because credentials or external services are unavailable.
+
+### C. Missing Feature Report
+
+For every missing or incomplete feature, specify:
+1. Module number and name.
+2. Missing functionality.
+3. Existing implementation.
+4. Why it is incomplete.
+5. Exact files/components/API routes involved.
+6. Required correction.
+7. Priority: Critical, High, Medium, or Low.
+
+### D. Database Audit
+
+Report:
+- Tables found.
+- Tables missing.
+- Migration status.
+- RLS status.
+- Storage status.
+- Authentication status.
+- Persistence status.
+- Firebase references, if any.
+- Other database references, if any.
+
+### E. API Audit
+
+Report each required API route, whether it exists, whether it is connected, and whether it works.
+
+### F. UI/UX Audit
+
+Report responsive design, layout, navigation, loading states, errors, and usability problems.
+
+### G. Security and Reliability Findings
+
+List all critical security and stability issues.
+
+### H. Final Completion Score
+
+Provide separate verified counts and percentages for:
+- Module coverage.
+- Functional implementation.
+- Backend integration.
+- Database integration.
+- UI/UX completion.
+- Security and reliability.
+
+Do not create an arbitrary overall percentage. Explain how each percentage is calculated and exclude blocked checks from verified pass rates.
+
+### I. Final Recommendation
+
+Classify the project as one of:
+
+- Not Ready.
+- Partially Ready.
+- Functionally Ready for Testing.
+- Ready for Deployment.
+
+Explain the reason for the classification.
+
+## 9. IMPORTANT: DO NOT MODIFY THE PROJECT DURING THE FIRST AUDIT
+
+For the first run, only inspect, test, and report.
+
+Do not:
+- Rebuild the application.
+- Replace the existing architecture.
+- Delete working features.
+- Replace existing components unnecessarily.
+- Change the database schema without identifying the problem.
+- Generate fake data to make tests pass.
+- Claim tests passed without executing them.
+
+At the end, wait for my approval before applying corrections.
+
+**FINAL OBJECTIVE:** I want to know exactly whether all 14 modules, their detailed features, backend APIs, Supabase database operations, Gemini AI functionality, security requirements, and responsive UI are actually implemented and working — and what remains incomplete before my HireFlow AI project can be considered ready.

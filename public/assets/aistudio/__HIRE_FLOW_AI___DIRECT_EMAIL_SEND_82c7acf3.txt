@@ -1,0 +1,314 @@
+# HIRE FLOW AI — DIRECT EMAIL SENDING INTEGRATION
+## Upgrade Existing Communication & Email Drafts Workspace
+
+IMPORTANT: Modify my EXISTING HireFlow AI application. Do not create a new project, rebuild the application, replace the existing architecture, or remove any existing functionality.
+
+Implement a complete, production-oriented email sending integration that allows authenticated recruiters to send candidate emails directly from HireFlow AI.
+
+### 1. EXISTING TECHNOLOGY STACK — PRESERVE
+
+Keep the existing:
+- React, TypeScript, Vite and Tailwind CSS.
+- Node.js, Express and TypeScript backend.
+- Supabase PostgreSQL, Authentication, Storage and RLS.
+- Existing Google Gemini server-side integration.
+- Existing PDF/DOCX resume processing.
+- Existing CommunicationPage.tsx.
+- Existing email draft APIs and database schema.
+- All existing 14 recruitment modules.
+
+Do not introduce Firebase, Firestore or another database.
+
+### 2. GMAIL API INTEGRATION
+
+Integrate Gmail API using Google OAuth 2.0.
+
+Each recruiter must be able to connect their own Gmail account.
+
+Add:
+- Connect Gmail Account button.
+- Google OAuth consent flow.
+- Secure OAuth callback endpoint.
+- Gmail account email display.
+- Connected / Disconnected status.
+- Disconnect Gmail button.
+- Reconnection and authorization-expiry handling.
+- Secure token refresh mechanism.
+
+Request only the necessary permissions, including the Gmail sending scope:
+https://www.googleapis.com/auth/gmail.send
+
+Use the minimum additional scopes required by implemented functionality.
+
+Never request Gmail inbox access unless it is genuinely required.
+
+### 3. SECURE BACKEND IMPLEMENTATION
+
+Implement Gmail integration exclusively on the server.
+
+Create appropriate endpoints, such as:
+
+- GET /api/integrations/gmail/status
+- GET /api/integrations/gmail/connect
+- GET /api/integrations/gmail/callback
+- POST /api/integrations/gmail/disconnect
+- POST /api/email-drafts/:id/send
+
+Use the existing authentication middleware.
+
+Security requirements:
+- Store OAuth client credentials in server-side environment variables.
+- Store refresh tokens securely, encrypted at rest.
+- Never expose access tokens, refresh tokens or client secrets to React.
+- Validate OAuth state to prevent CSRF.
+- Use secure OAuth redirect URI validation.
+- Verify recruiter ownership of every draft and candidate.
+- Prevent one recruiter from sending using another recruiter's Gmail account.
+- Apply rate limits to email sending.
+- Validate recipient addresses and email content.
+- Handle revoked permissions and expired tokens.
+- Never log access tokens, refresh tokens or sensitive email content.
+
+Use Supabase RLS for recruiter-owned integration records and sending records.
+
+### 4. UPDATE COMMUNICATION WORKSPACE UI
+
+Preserve the existing Communication workspace design and all eight templates.
+
+Add a Gmail connection status panel.
+
+When Gmail is not connected:
+- Show Connect Gmail Account.
+- Explain that connecting Gmail is required for direct sending.
+- Keep existing copy, download and mailto functionality available.
+
+When Gmail is connected:
+- Display the connected Gmail address.
+- Show a Send Email button in the email editor.
+- Allow the recruiter to review the recipient, subject and body.
+- Display the sending account clearly.
+
+### 5. ACTUAL EMAIL SENDING WORKFLOW
+
+Implement this complete workflow:
+
+1. Recruiter selects a real candidate from Supabase.
+2. Recruiter selects an email template.
+3. Gemini generates the email using actual candidate and job information.
+4. Recruiter edits the subject and body.
+5. Recruiter saves the draft.
+6. Recruiter clicks Send Email.
+7. Display a confirmation dialog containing:
+   - Recipient email address.
+   - Sender Gmail address.
+   - Email subject.
+   - Confirmation that the email will be sent externally.
+8. Recruiter explicitly confirms sending.
+9. Backend verifies recruiter authentication, draft ownership, recipient, connected Gmail account and authorization.
+10. Backend sends the email through Gmail API.
+11. Save the sending result in Supabase.
+12. Show the actual sending result in the UI.
+
+IMPORTANT:
+Never send an email automatically when Gemini generates a draft.
+Never send an email merely because a draft is saved.
+Only send after an explicit recruiter confirmation.
+
+### 6. EMAIL DELIVERY AND HISTORY
+
+Create an appropriate additive Supabase migration for email sending history and Gmail integration records.
+
+Suggested tables:
+
+**recruiter_email_integrations**
+- id
+- recruiter_id
+- provider
+- connected_email
+- encrypted_refresh_token
+- token_expires_at (if applicable)
+- connection_status
+- created_at
+- updated_at
+
+**email_send_logs**
+- id
+- recruiter_id
+- candidate_id
+- job_id (nullable)
+- email_draft_id
+- recipient_email
+- sender_email
+- subject
+- provider
+- provider_message_id
+- send_status
+- error_message (sanitized)
+- sent_at
+- created_at
+
+Adapt these tables to the existing database conventions. Do not duplicate existing tables or columns unnecessarily.
+
+Add appropriate foreign keys, indexes, constraints and RLS policies.
+
+Do not store unnecessary email content in audit logs.
+
+### 7. SENDING STATUS
+
+Support the following statuses:
+
+- Pending
+- Sending
+- Sent
+- Failed
+
+Do not mark an email as Sent unless Gmail API confirms successful message acceptance.
+
+Explain that Gmail acceptance does not guarantee delivery to the recipient's inbox.
+
+Handle:
+- Invalid recipient.
+- Disconnected Gmail account.
+- Expired or revoked OAuth authorization.
+- Gmail API quota limits.
+- Network failures.
+- Duplicate send attempts.
+- Server errors.
+
+Implement safe retry handling without accidentally sending duplicate emails.
+
+### 8. COMMUNICATION HISTORY
+
+Add a Sent Emails section to the existing Communication workspace.
+
+Display:
+- Candidate name.
+- Recipient email.
+- Email subject.
+- Sender Gmail account.
+- Associated job.
+- Template.
+- Sending status.
+- Sent date and time.
+
+Add search and filters.
+
+Allow recruiters to open the details of previously sent emails.
+
+Do not represent failed emails as sent.
+
+### 9. AUDIT LOGGING
+
+Integrate with the existing audit logging implementation.
+
+Record:
+- Gmail account connected.
+- Gmail account disconnected.
+- Email sending initiated.
+- Email successfully accepted by Gmail.
+- Email sending failed.
+- Authorization errors.
+
+Include recruiter ID, draft ID, candidate ID where applicable, timestamp and action status.
+
+Never log OAuth tokens or secrets.
+
+### 10. GOOGLE CLOUD CONFIGURATION
+
+Provide exact setup instructions for:
+
+- Creating or selecting a Google Cloud project.
+- Enabling Gmail API.
+- Configuring OAuth consent screen.
+- Creating OAuth 2.0 Web Application credentials.
+- Configuring authorized redirect URIs.
+- Configuring authorized JavaScript origins only where required by the chosen OAuth flow.
+- Adding required Gmail scope.
+- Configuring OAuth test users or production consent requirements.
+
+Use server-side environment variables:
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=
+
+Do not hardcode credentials.
+
+Do not ask me to paste secret credentials into chat or frontend source code.
+
+### 11. PRODUCTION TESTING
+
+Test the complete implementation.
+
+A. OAuth:
+- Connect a real recruiter Gmail account.
+- Verify connected account identity.
+- Verify secure token storage.
+- Test disconnection.
+- Test expired and revoked authorization.
+
+B. Sending:
+- Send a test email to an address controlled by the recruiter.
+- Verify that Gmail accepts the message.
+- Verify the actual received email.
+- Verify the sending account and recipient.
+- Verify the email send log in Supabase.
+
+C. Security:
+- Unauthenticated users cannot send.
+- Recruiters cannot send using another recruiter's Gmail connection.
+- Recruiters cannot send another recruiter's drafts.
+- Invalid recipient addresses are rejected.
+- No email is sent without explicit confirmation.
+- OAuth tokens never appear in browser responses or frontend bundles.
+
+D. Reliability:
+- Prevent accidental duplicate sends.
+- Handle Gmail API errors.
+- Verify failed attempts are recorded correctly.
+- Verify successful sends appear in Sent Emails.
+
+### 12. PRESERVE EXISTING FUNCTIONALITY
+
+Do not remove or break:
+- Eight email templates.
+- Existing six email tones.
+- Gemini generation.
+- Optional context.
+- Subject and body editing.
+- Save Draft.
+- Full, subject and body regeneration.
+- Version history and restore.
+- Copy Subject.
+- Copy Complete Email.
+- Download TXT.
+- Candidate and job association.
+- Search and filters.
+- Existing Supabase persistence.
+
+Keep the existing drafts-only disclaimer for unsent drafts. Update the wording to distinguish unsent drafts from actual sending functionality.
+
+### 13. FINAL IMPLEMENTATION REPORT
+
+After implementation, provide:
+
+1. Files created.
+2. Files modified.
+3. Complete SQL migration contents.
+4. Required environment variables.
+5. Google Cloud setup instructions.
+6. API endpoints implemented.
+7. RLS policies created or modified.
+8. Security checks performed.
+9. Build and TypeScript results.
+10. Actual OAuth testing results.
+11. Actual Gmail sending results.
+12. Remaining limitations.
+
+Do not claim Gmail integration or real email sending is complete unless it has been tested using an authorized Gmail account.
+
+FINAL REQUIREMENT:
+
+HireFlow AI must allow recruiters to generate, review, edit, save and directly send candidate emails through their own connected Gmail accounts without leaving the application.
+
+Maintain the existing enterprise-grade design and preserve every existing recruitment module.

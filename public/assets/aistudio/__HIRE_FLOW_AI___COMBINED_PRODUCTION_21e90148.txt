@@ -1,0 +1,297 @@
+# HIRE FLOW AI — COMBINED PRODUCTION ROUTING FIXES, ACTIVITY/LOGS REMOVAL AND FINAL VERIFICATION
+
+Work directly on the existing HireFlow AI codebase. This is an extension of the already implemented Production Refresh & Routing work, not a request to rebuild the application.
+
+**Critical instructions:**
+- Preserve all existing working code and verified fixes.
+- Do not recreate functionality that already works.
+- Remove the user-facing Activity and Logs features.
+- Resolve remaining issues and verification gaps.
+- Run actual tests and report truthful results.
+- Do not mark untested functionality as PASS.
+
+# PART 1 — PRESERVE VERIFIED PRODUCTION ROUTING FIXES
+
+The previous implementation report confirms the following work has already been completed:
+
+1. Unmatched `/api/*` routes return HTTP 404 JSON.
+2. Missing JavaScript, CSS, images, fonts, source maps and favicon return HTTP 404.
+3. Vite development middleware uses custom SPA handling.
+4. Production static middleware uses `index: false`.
+5. A dedicated `NotFoundPage` exists.
+6. `/dashboard` aliases the existing OverviewPage.
+7. ProtectedRoute passes `state={{ from: location }}`.
+8. AuthPage uses a safe return path after authentication.
+9. Open redirects and `/auth` redirect loops are prevented.
+10. Existing API routes, Supabase integration and Gmail OAuth routes are preserved.
+
+Do not unnecessarily rewrite these implementations.
+
+Inspect the current code and confirm that these changes still exist and work after your modifications.
+
+Relevant files previously changed:
+- `server.ts`
+- `src/lib/routing.ts`
+- `src/pages/NotFoundPage.tsx`
+- `src/App.tsx`
+- `src/pages/AuthPage.tsx`
+- `src/components/Sidebar.tsx`
+
+# PART 2 — REMOVE ACTIVITY FEATURES FROM THE WEBSITE
+
+Completely remove the user-facing Activity functionality.
+
+Remove:
+- Activity page.
+- Recent Activity dashboard section.
+- Activity timeline and activity feed.
+- Activity navigation menu items.
+- Activity cards, widgets and counters.
+- Activity filters and search controls.
+- Activity-related frontend components.
+- Activity-specific API requests used only by the removed interface.
+- Empty states and buttons associated exclusively with Activity.
+
+Ensure there are no dead links, empty sections or references to removed Activity pages.
+
+# PART 3 — REMOVE USER-FACING LOGS FEATURES
+
+Remove the user-facing Logs functionality, including:
+
+- Logs page.
+- Audit Logs page and navigation links.
+- User-facing activity log history.
+- Logs dashboard widgets.
+- Log tables, filters and search controls.
+- Log-specific frontend components.
+- User-facing log-related API integrations that are no longer needed.
+
+Important distinction:
+
+Do not remove essential backend logging, server error diagnostics, security monitoring, authentication records, Gmail email-send records or information required for troubleshooting.
+
+Do not delete Supabase audit/security tables or database records without proving they are exclusively used by the removed user-facing features and that deletion is safe.
+
+The requirement is to remove Activity and Logs from the website interface, not to weaken application security.
+
+# PART 4 — CLEAN DASHBOARD AND NAVIGATION
+
+After removing Activity and Logs:
+
+- Update the sidebar and navigation menus.
+- Remove related dashboard cards and widgets.
+- Adjust dashboard spacing and layout.
+- Preserve Recruiter Dashboard and Analytics.
+- Keep the existing OverviewPage and `/dashboard` alias.
+- Ensure no blank spaces or broken layout sections remain.
+- Keep the existing visual design consistent.
+- Maintain desktop, tablet and mobile responsiveness.
+- Verify that direct navigation to removed Activity and Logs URLs does not expose obsolete pages.
+
+Unknown removed-feature URLs should use the existing NotFoundPage behavior.
+
+# PART 5 — COMPLETE THE REMAINING ROUTING VERIFICATION
+
+Recheck the following requirements:
+
+## API routing
+- Existing API endpoints return their correct responses.
+- Unknown `/api/*` routes return HTTP 404 JSON.
+- API routes never return the SPA index.html.
+- Malformed JSON returns an appropriate JSON error.
+- API authentication remains enforced.
+
+## Static assets
+- Missing JavaScript returns HTTP 404.
+- Missing CSS returns HTTP 404.
+- Missing images and fonts return HTTP 404.
+- Existing assets load correctly.
+- Missing assets never return index.html.
+
+## Frontend routing
+- Existing frontend routes load.
+- Refreshing a valid frontend route works.
+- `/dashboard` opens the existing dashboard.
+- Unknown frontend routes display the dedicated 404 page.
+- Unknown frontend routes must not redirect silently to `/`.
+
+Remember: returning HTTP 200 for the SPA shell on an unknown frontend navigation request is acceptable if React correctly renders the 404 page. Do not confuse this with missing static asset behavior.
+
+## Authentication and safe return navigation
+- Protected routes redirect unauthenticated users to `/auth`.
+- The original destination is preserved in `state={{ from: location }}`.
+- Successful login returns the user to the original protected route.
+- Login without a previous destination uses the normal authenticated landing page.
+- Open redirects and redirect loops remain blocked.
+- Supabase session persistence remains functional.
+
+# PART 6 — COMPLETE BLOCKED AUTHENTICATION VERIFICATION
+
+The previous report marked interactive Supabase login and session persistence as BLOCKED because test-account credentials were unavailable.
+
+Now:
+
+1. Inspect the existing Supabase authentication implementation.
+2. Verify that the authentication provider and session listener are correctly configured.
+3. Verify that session restoration is handled before protected pages render.
+4. Verify that login redirects preserve the requested destination.
+5. Verify that logout clears the authenticated application state.
+6. Run automated tests for the available authentication logic.
+7. If an authorized test account is available, perform an actual browser sign-in and refresh test.
+
+Do not invent credentials or request that secret credentials be printed in the report.
+
+If live sign-in cannot be performed, report it as BLOCKED and state exactly what is needed to finish testing.
+
+Do not weaken Supabase authentication or bypass RLS to make a test pass.
+
+# PART 7 — COMPLETE BLOCKED GMAIL OAUTH VERIFICATION
+
+The previous report confirmed that Gmail OAuth callback routes exist, but the live OAuth roundtrip was BLOCKED.
+
+Now:
+
+1. Inspect the existing Gmail OAuth implementation.
+2. Confirm the callback route remains registered.
+3. Confirm the OAuth state validation and callback handling.
+4. Confirm token encryption and secure token storage.
+5. Confirm recruiter ownership checks and access controls.
+6. Confirm the Gmail integration remains connected to the Communication module.
+7. Verify that missing OAuth credentials produce a safe and understandable error.
+8. If valid configured credentials and an authorized Google account are available, perform an actual OAuth consent and callback test.
+
+Do not expose client secrets, access tokens, refresh tokens or encryption keys.
+
+Do not send real emails without explicit recruiter confirmation.
+
+If live OAuth cannot be completed, report it as BLOCKED and identify the missing configuration or authorization step.
+
+# PART 8 — PRESERVE ALL 14 EXISTING HIRE FLOW AI MODULES
+
+Do not remove or break any of these modules:
+
+1. Recruiter Dashboard and Analytics.
+2. Authentication and Recruiter Accounts.
+3. Job Openings Management.
+4. Bulk Resume Upload.
+5. Resume Parsing and Information Extraction.
+6. AI Resume Screening.
+7. Candidate Scoring and Ranking.
+8. Candidate Intelligence and Profiles.
+9. Candidate Comparison.
+10. JD Generator and Job Posting Studio.
+11. Recruitment Platform Recommendations.
+12. Shortlist and Recruitment Pipeline.
+13. AI Interview Question Generator.
+14. AI Communication and Email Drafts.
+
+Also preserve:
+- Gemini server-side integration.
+- Supabase PostgreSQL and authentication.
+- Supabase Storage and RLS.
+- PDF and DOCX parsing.
+- Gmail OAuth integration.
+- Email draft generation and editing.
+- Email sending functionality where configured.
+- Existing scoring and ranking logic.
+- Candidate and job management.
+- Existing working APIs.
+
+Do not replace Supabase with Firebase or introduce another database.
+
+# PART 9 — CLEANUP AND CODE QUALITY
+
+After changes:
+
+- Remove unused Activity and Logs imports.
+- Remove obsolete frontend components that are genuinely unused.
+- Remove unused navigation definitions.
+- Remove dead frontend API calls.
+- Fix TypeScript errors.
+- Fix lint errors.
+- Fix broken imports.
+- Check for console errors.
+- Check for missing routes.
+- Check for responsive layout issues.
+- Preserve shared components used by other modules.
+- Do not make unnecessary database migrations.
+
+# PART 10 — FINAL TESTING
+
+Run all available checks:
+
+- Production build.
+- TypeScript checks.
+- Lint.
+- Routing unit tests.
+- NotFoundPage tests.
+- API response tests.
+- Static asset tests.
+- Dashboard alias tests.
+- ProtectedRoute tests.
+- Authentication return-path tests.
+- Supabase authentication tests.
+- Gmail OAuth route tests.
+- Responsive UI checks.
+- Regression checks for all 14 modules.
+
+Use actual HTTP requests and browser tests wherever possible.
+
+# PART 11 — FINAL REPORT
+
+Provide a detailed report with these sections:
+
+## A. Activity and Logs Removal
+- Activity features removed.
+- Logs features removed.
+- Navigation and dashboard cleanup.
+- Backend functionality intentionally preserved.
+- Database changes, if any.
+
+## B. Production Routing
+- API 404 verification.
+- Static asset 404 verification.
+- Frontend 404 verification.
+- `/dashboard` alias.
+- Refresh behavior.
+- ProtectedRoute return behavior.
+
+## C. Authentication and Integrations
+- Supabase authentication.
+- Session persistence.
+- Gmail OAuth callback.
+- Live Gmail OAuth roundtrip.
+- Gemini integration.
+
+## D. Existing Modules
+- Confirm all 14 modules remain present.
+- Identify any broken or incomplete modules.
+
+## E. Build and Quality
+- Production build.
+- TypeScript.
+- Lint.
+- Automated tests.
+- Browser tests.
+
+For every individual check, use only:
+
+- PASS — actually tested and verified.
+- FAIL — tested and failed.
+- BLOCKED — could not be tested, with a specific reason.
+
+**FINAL ACCEPTANCE CRITERIA**
+
+The Activity and Logs user interfaces must be removed completely.
+
+All existing routing fixes must remain functional.
+
+All 14 HireFlow AI modules must be preserved.
+
+No existing working integration may be broken.
+
+Every test that can be performed in the available environment must pass. Tests requiring unavailable external credentials or authorization must remain BLOCKED until genuinely tested.
+
+Do not claim that everything is PASS merely because the build succeeds.
+
+Implement the changes first, then perform verification and provide the final evidence-based report.

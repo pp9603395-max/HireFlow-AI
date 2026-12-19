@@ -1,0 +1,56 @@
+# HIRE FLOW AI — COMPLETE LIVE AUTHENTICATION & GMAIL VERIFICATION
+
+Continue from the existing HireFlow AI project. Do not rebuild the application, remove features, change the Supabase architecture, or replace existing working implementations.
+
+The Gmail sending migration has successfully executed in Supabase.
+
+## 1. Verify database migration
+- Inspect the existing Gmail migration and confirm all expected tables, columns, constraints and RLS policies.
+- Confirm recruiter ownership isolation.
+- Inspect `recruiter_email_integrations` permissions.
+- Check whether authenticated users can directly SELECT sensitive token columns.
+- If necessary, prepare a safe SQL security migration that exposes only non-secret fields and keeps token operations server-side.
+- Do not apply destructive changes automatically.
+
+## 2. Verify Supabase authentication
+Using an explicitly authorized recruiter test account:
+- Test email/password login and logout.
+- Test session persistence after refresh.
+- Test protected route redirects and return navigation.
+- Verify recruiter profile creation and retrieval.
+- Test draft persistence and version history.
+- Test cross-recruiter RLS isolation.
+
+Do not invent credentials or bypass authentication.
+
+## 3. Verify Gmail OAuth
+- Inspect the Gmail connect and callback implementation.
+- Verify all required server-side secrets are loaded without printing their values.
+- Verify `GOOGLE_REDIRECT_URI` matches the deployed callback.
+- Verify OAuth state validation and token encryption.
+- Verify Gmail connection status and disconnect behavior.
+- Do not confuse Supabase Google Sign-In with Gmail OAuth.
+
+## 4. Live Gmail sending test
+Only after an authorized recruiter has connected Gmail:
+- Ask for explicit approval of one test recipient address.
+- Generate or use an existing draft.
+- Require review and confirmation before sending.
+- Send only one test email to the approved address.
+- Verify Gmail API response and message ID.
+- Verify Sent Emails history.
+- Ask the user to confirm inbox receipt.
+
+Never send emails to real candidates during testing.
+
+## 5. Final report
+
+Provide a table with:
+- Test name
+- PASS / FAIL / BLOCKED / NOT TESTED
+- Actual evidence
+- Remaining action
+
+Do not mark any test PASS based only on code inspection or migration success. Do not fabricate live test results.
+
+Preserve all 14 existing modules and the current UI. Run available build, TypeScript, lint and automated tests after any changes.

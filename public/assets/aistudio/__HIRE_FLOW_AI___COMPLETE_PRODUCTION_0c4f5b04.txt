@@ -1,0 +1,876 @@
+# HIRE FLOW AI — COMPLETE PRODUCTION FIX, AUTHENTICATION, UPLOAD, DEMO, DATABASE & 14-MODULE IMPLEMENTATION
+
+Act as a Senior Full-Stack Software Architect, Supabase Database Administrator, Authentication Engineer, AI Integration Engineer, UI/UX Engineer, Security Engineer and QA Automation Engineer.
+
+I have already generated HireFlow AI. I have also performed an initial technical audit and identified several incomplete features and functional errors.
+
+Your responsibility is to inspect, repair, improve and complete the EXISTING application.
+
+**This is an existing-project correction task, NOT a request to build a new application from scratch.**
+
+The objective is to turn HireFlow AI into a genuinely functional, secure, responsive and production-quality AI recruitment platform.
+
+# PART 1 — STRICT PROJECT PRESERVATION
+
+Current architecture:
+
+- Frontend: React + TypeScript + Vite.
+- Styling: Tailwind CSS.
+- Routing: React Router.
+- Backend: Node.js + Express.
+- Database: Supabase PostgreSQL only.
+- Authentication: Supabase Auth.
+- File storage: Supabase Storage.
+- Security: Supabase RLS.
+- AI: Gemini API through the Express backend.
+- Resume parsing: pdf-parse and Mammoth.
+- Validation: Zod.
+- Charts: Recharts.
+- Animations: Framer Motion.
+
+Mandatory rules:
+
+1. Preserve all existing working source code.
+2. Do not regenerate or rebuild the entire application unnecessarily.
+3. Do not replace the existing architecture.
+4. Do not introduce Firebase, Firestore, MongoDB, Neon or another database.
+5. Use one Supabase PostgreSQL database.
+6. Supabase Auth and Storage are services within the same Supabase project.
+7. Preserve all existing resume parsing and candidate scoring functionality.
+8. Preserve the three main workspace views.
+9. Fix actual problems rather than hiding errors with UI changes.
+10. Never use fake success messages or fabricated database results.
+11. Do not expose API keys, passwords or secret credentials.
+12. Do not delete existing user data while correcting the database.
+
+First inspect the complete project, then implement the corrections.
+
+# PART 2 — CRITICAL AUTHENTICATION FIXES
+
+The current authentication and account information need to be corrected.
+
+## A. Email address validation and display
+
+Fix the email-related problems.
+
+Requirements:
+
+- Registration must require a valid email address.
+- Validate the email format.
+- Trim accidental leading and trailing spaces.
+- Normalize email input consistently.
+- Do not automatically insert a fabricated email address.
+- Do not use hardcoded email addresses.
+- Do not use a default or placeholder email as an authenticated account identity.
+- Save the actual authenticated user's email through Supabase Auth.
+- Display the correct authenticated email in the profile section.
+- Display the complete email address where appropriate, not an incorrectly truncated or substituted value.
+- Handle missing email information gracefully.
+- Show clear validation errors when an email is invalid.
+- Do not allow registration with an empty email.
+- Verify that the user profile is associated with the correct Supabase Auth user ID.
+
+If email confirmation is enabled in Supabase, handle the confirmation process correctly and explain when a user must verify their email before signing in.
+
+## B. Strong password security
+
+The existing password validation is insufficient.
+
+Implement strong password validation for registration and password changes.
+
+Recommended password requirements:
+
+- Minimum 8 characters.
+- At least one uppercase letter.
+- At least one lowercase letter.
+- At least one number.
+- At least one special character.
+
+For example, a password such as `HireFlow@2026` satisfies these requirements.
+
+Implement:
+
+- Password strength indicator.
+- Show/hide password control.
+- Confirm password field during registration.
+- Password mismatch validation.
+- Clear password requirement messages.
+- Secure password reset.
+- Secure password update.
+- Appropriate Supabase Auth error handling.
+- Rate limiting and protection against repeated login attempts.
+
+Important distinction:
+
+- Apply the stronger password requirements to new registrations and password changes.
+- Do not unnecessarily reject existing users during login because their previously created password does not meet the new complexity rules.
+- Let Supabase Auth handle password verification.
+- Never store plaintext passwords.
+- Never log passwords.
+
+## C. Complete authentication workflow
+
+Verify all of these:
+
+1. Register.
+2. Sign in.
+3. Sign out.
+4. Forgot password.
+5. Reset password.
+6. Email verification, if enabled.
+7. Session persistence.
+8. Protected routes.
+9. Correct authentication redirects.
+10. Profile information.
+11. Password update.
+12. Unauthorized access prevention.
+
+After login, the recruiter should enter the actual authenticated workspace.
+
+Do not display a fake logged-in state.
+
+# PART 3 — CRITICAL RESUME FILE PICKER FIX
+
+The resume upload interface currently displays a drag-and-drop area, but clicking it does not open the Windows file manager.
+
+This is a critical functional problem.
+
+Inspect the actual upload component and fix the browser file selection mechanism.
+
+Requirements:
+
+1. Clicking anywhere inside the upload area must open the operating system's file picker.
+2. The Select PDF or DOCX resumes action must open the file picker.
+3. Support multiple file selection.
+4. Support PDF files.
+5. Support DOCX files.
+6. Support drag-and-drop.
+7. Display the selected filenames.
+8. Allow users to remove a selected file before uploading.
+9. Validate file extensions.
+10. Validate MIME types.
+11. Validate file header bytes.
+12. Enforce the existing 10 MB per-file limit.
+13. Enforce the existing 20-files-per-batch limit.
+14. Show individual file upload progress.
+15. Show processing status for every file.
+16. Show successful and failed file counts.
+17. Provide retry functionality for failed files.
+18. Prevent accidental duplicate submissions.
+19. Show meaningful error messages.
+20. Ensure the upload works on desktop and mobile browsers.
+
+### Technical implementation requirements
+
+Inspect the existing HTML input and React event handlers.
+
+Use a genuine file input:
+
+- `type="file"`
+- `accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"`
+- `multiple`
+
+Ensure the file input is connected correctly to the upload area through a proper label or a user-initiated click on the input.
+
+If the existing implementation uses a hidden file input, make sure it is not disabled, incorrectly covered, or disconnected from its click handler.
+
+Do not trigger file selection automatically during page rendering or an unrelated asynchronous operation.
+
+Ensure the click handler runs directly from the user's click interaction.
+
+Test that clicking the upload box opens the Windows file picker.
+
+Do not claim this issue is fixed until the file picker actually opens and files can be selected.
+
+# PART 4 — CRITICAL LOAD SAMPLE RESUMES DEMO FIX
+
+The Load Sample Resumes button currently does not react reliably or complete the expected workflow.
+
+Fix the actual functionality.
+
+The demo should provide a working end-to-end recruitment experience.
+
+When the recruiter clicks Load Sample Resumes:
+
+1. Check whether the recruiter is authenticated.
+2. Create or select a clearly labeled sample job opening.
+3. Load the sample job description.
+4. Load four clearly labeled sample PDF resumes.
+5. Process the sample resumes using the actual resume parsing pipeline.
+6. Extract candidate information.
+7. Analyze the candidates against the sample job description using Gemini.
+8. Calculate candidate scores using the existing deterministic scoring engine.
+9. Generate candidate rankings.
+10. Store demo records in Supabase when the recruiter is authenticated.
+11. Display the candidate results in Resume Screener.
+12. Update dashboard statistics.
+13. Update hiring pipeline statistics.
+14. Allow opening candidate profiles.
+15. Allow comparing candidates.
+16. Allow shortlisting candidates.
+17. Allow generating interview questions and email drafts.
+
+### Demo reliability
+
+- Show a clear loading state.
+- Show which demo stage is currently running.
+- Prevent multiple simultaneous demo requests.
+- Provide progress feedback.
+- Handle Gemini API errors.
+- Handle Supabase errors.
+- Provide a retry option.
+- Display a meaningful success summary only after successful processing.
+- If processing fails, explain which step failed.
+- Do not show fabricated candidate scores.
+- Do not silently ignore failed sample files.
+
+### Demo data isolation
+
+Clearly identify sample data as DEMO.
+
+Never mix demo candidates with actual recruiter-uploaded candidates without clear labeling.
+
+Provide an option to reset or remove demo data without deleting real candidate data.
+
+The demo must use the same actual processing, scoring and database workflows as real uploads.
+
+If the environment does not contain usable sample PDF files, generate valid sample PDF documents or include safe, clearly identified demo fixtures.
+
+Do not substitute static candidate cards for actual parsing and analysis.
+
+# PART 5 — REAL-WORLD PRODUCT EXPERIENCE
+
+The current interface has three main pages, but a recruiter may not immediately understand how to use the application.
+
+Make the entire product intuitive.
+
+## A. First-time recruiter onboarding
+
+When a recruiter logs in for the first time and no jobs exist, provide a clear onboarding experience:
+
+1. Welcome to HireFlow AI.
+2. Create your first job opening.
+3. Add a job description.
+4. Upload candidate resumes.
+5. Analyze candidates.
+6. Review candidate rankings.
+7. Shortlist candidates.
+8. Manage interviews and communication drafts.
+
+Provide a clear step-by-step guide.
+
+## B. Meaningful empty states
+
+Fix the empty states shown in the screenshots.
+
+Resume Screener:
+- No job openings yet.
+- Explain how to create a job.
+- Provide a Create Job Opening action.
+- Provide Load Sample Resumes.
+
+JD → Job Post:
+- Explain the required job details.
+- Show what information is needed to generate a job posting.
+- Explain how to save the generated posting.
+
+Shortlist & Actions:
+- Explain how candidates enter the hiring pipeline.
+- Explain the different pipeline stages.
+- Provide a navigation action to Resume Screener.
+
+Do not show empty charts as if they represent meaningful analytics.
+
+Show a proper empty-state message until actual data is available.
+
+## C. Functional controls
+
+Inspect every button, dropdown, tab, filter, form, menu, icon and action.
+
+Every visible control must perform its advertised action.
+
+Fix:
+- Dead buttons.
+- Buttons with empty handlers.
+- Incorrect navigation.
+- Forms that do not submit.
+- Search that does not filter.
+- Filters that do not work.
+- Dropdowns that do not update data.
+- Broken modal controls.
+- Broken candidate comparison actions.
+- Copy buttons that do not copy.
+- Save buttons that do not persist.
+- Delete buttons without confirmation.
+- Actions that report success before the server confirms success.
+
+Do not leave decorative controls pretending to be functional features.
+
+## D. Dashboard behavior
+
+Ensure:
+- Desktop sidebar remains fixed.
+- Main page content scrolls independently.
+- Mobile navigation uses a drawer.
+- Responsive layouts work on desktop, tablet and mobile.
+- No horizontal overflow.
+- Proper loading skeletons.
+- Proper empty states.
+- Proper error states.
+- Success notifications.
+- Consistent typography and spacing.
+
+Preserve the current design system:
+
+- Canvas: #F8FAFC.
+- Cards: #FFFFFF.
+- Borders: #E2E8F0.
+- Primary: #4F46E5.
+- Soft accent: #EEF2FF.
+- Plus Jakarta Sans.
+- Lucide vector icons.
+- Semantic recommendation badges.
+- Consistent 4px/8px spacing rhythm.
+
+Keep exactly three primary workspace views:
+
+1. Resume Screener.
+2. JD → Job Post.
+3. Shortlist & Actions.
+
+# PART 6 — SUPABASE SQL MIGRATION REPAIR
+
+The previous database migration has not been verified successfully.
+
+Inspect:
+
+`supabase/migrations/0001_initial_schema.sql`
+
+Identify and fix the actual SQL problem.
+
+Check:
+- Syntax errors.
+- Missing PostgreSQL extensions.
+- Table creation order.
+- Foreign key dependencies.
+- Incorrect column types.
+- Duplicate constraints.
+- Duplicate indexes.
+- Invalid RLS policies.
+- Incorrect storage policies.
+- Missing functions.
+- Trigger errors.
+- `auth.uid()` usage.
+- Conflicting existing objects.
+- Partially executed migrations.
+
+Expected application tables:
+
+1. profiles
+2. jobs
+3. resume_batches
+4. candidates
+5. candidate_analyses
+6. candidate_status_history
+7. recruiter_notes
+8. job_postings
+9. recruitment_platforms
+
+Create additional tables only when required by actual features, such as persistent interview question sets or email drafts.
+
+### Migration safety
+
+- Do not drop existing tables to resolve errors.
+- Do not delete recruiter records.
+- Do not use destructive CASCADE operations as a shortcut.
+- Do not silently ignore SQL errors.
+- Check existing schema state.
+- Make migrations safe for the actual database state.
+- Preserve existing data.
+- Use additional numbered migrations for schema changes.
+- Ensure migration order is correct.
+
+Provide:
+1. Corrected migration SQL.
+2. Additional migrations, if needed.
+3. Database verification SQL.
+4. Exact instructions for executing migrations in Supabase SQL Editor.
+
+If the actual SQL Editor error is unavailable, do not invent its cause. Report the static problems you find and request the exact database error for final verification.
+
+### Database verification
+
+Verify:
+- All required tables exist.
+- All expected relationships exist.
+- RLS is enabled.
+- Correct policies exist.
+- Indexes exist.
+- Storage bucket is private.
+- Storage policies work.
+- Seed platform records exist.
+- Authenticated recruiters can access only their own data.
+
+# PART 7 — SUPABASE ENVIRONMENT CONFIGURATION
+
+Support:
+
+Frontend:
+- VITE_SUPABASE_URL
+- VITE_SUPABASE_ANON_KEY
+
+Backend:
+- SUPABASE_URL
+- SUPABASE_SERVICE_ROLE_KEY
+- GEMINI_API_KEY
+
+Use the same Project URL for `VITE_SUPABASE_URL` and `SUPABASE_URL`.
+
+Use a Supabase Publishable key in the frontend and a compatible Secret key on the backend.
+
+Never expose:
+- Supabase Secret key.
+- Gemini API key.
+- Database password.
+- Private connection strings.
+
+Verify that the application actually reads the configured environment variables.
+
+Provide useful configuration errors when credentials are missing.
+
+# PART 8 — COMPLETE ALL 14 MODULES
+
+Inspect and fix every module.
+
+### MODULE 1 — Recruiter Dashboard & Analytics
+- Real job counts.
+- Total resumes.
+- Analyzed candidates.
+- Strong Fits.
+- Awaiting Review KPI.
+- Shortlisted candidates.
+- Hiring pipeline charts.
+- Score distribution.
+- Recent activity.
+- Actual Supabase aggregations.
+
+### MODULE 2 — Recruiter Authentication
+- Registration.
+- Login.
+- Strong password validation.
+- Password reset.
+- Session persistence.
+- Email verification.
+- Profile.
+- Protected routes.
+- Correct user identity.
+
+### MODULE 3 — Job Opening Management
+- Create, edit, view and delete jobs.
+- Multiple openings.
+- Job status: Draft, Open, Paused, Closed.
+- Responsibilities.
+- Qualifications.
+- Experience range.
+- Required and preferred skills.
+- Salary and benefits only when supplied.
+- Per-job score weights and thresholds.
+- Delete confirmation.
+- Recruiter profile defaults.
+
+### MODULE 4 — Bulk Resume Upload
+- PDF/DOCX upload.
+- File picker.
+- Drag-and-drop.
+- Multiple files.
+- Validation.
+- Duplicate detection.
+- Progress.
+- Retry.
+- Batch history.
+- Private storage.
+
+### MODULE 5 — Resume Parsing
+Extract:
+- Name.
+- Email.
+- Phone.
+- Summary.
+- Technical skills.
+- Programming languages.
+- Frameworks and tools.
+- Employment history.
+- Experience.
+- Education.
+- Projects.
+- Internships.
+- Certifications.
+- Achievements.
+- Location when supplied.
+
+Never fabricate missing information.
+
+### MODULE 6 — AI Resume Screening
+- Gemini integration.
+- JD-specific evaluation.
+- Required skill matching.
+- Preferred skill matching.
+- Partial matches.
+- Missing skills.
+- Experience relevance.
+- Project relevance.
+- Education relevance.
+- Strengths.
+- Gaps.
+- Evidence.
+- Confidence warnings.
+- Prompt-injection protection.
+- Structured response validation.
+- API retry and failure handling.
+
+### MODULE 7 — Candidate Scoring & Ranking
+
+Use deterministic weighted scoring:
+
+- Required skills: 35%.
+- Relevant experience: 25%.
+- Relevant projects: 20%.
+- Education/certifications: 10%.
+- Preferred skills: 10%.
+
+Recommendations:
+- Strong Fit: 80–100.
+- Potential: 60–79.
+- Skip: Below 60.
+
+Support recruiter-configurable weights and thresholds.
+
+Handle missing information correctly. Never use protected characteristics or irrelevant personal data.
+
+Preserve analysis history and scoring evidence.
+
+### MODULE 8 — Candidate Profile
+- Full candidate details.
+- Complete extracted resume sections.
+- Score breakdown.
+- Evidence.
+- Strengths.
+- Skill gaps.
+- Verification warnings.
+- Resume viewing.
+- Shortlist.
+- Further Review.
+- Notes.
+- Status changes.
+- Interview questions.
+- Email drafts.
+
+### MODULE 9 — Candidate Comparison
+- Compare 2–4 candidates.
+- Skills.
+- Experience.
+- Education.
+- Projects.
+- Scores.
+- Strengths.
+- Gaps.
+- Verification warnings.
+- Visual difference highlighting.
+
+Fix the currently identified no-op Compare action in ShortlistPage.
+
+### MODULE 10 — AI Job Description Generator
+- Rough JD input.
+- Job details.
+- Responsibilities.
+- Qualifications.
+- Required skills.
+- Preferred skills.
+- Experience requirements.
+- Optional salary and benefits.
+- Generate.
+- Regenerate.
+- Edit.
+- Preview.
+- Copy.
+- Save.
+- Reload saved postings.
+- Download PDF if supported.
+
+Never fabricate company information or benefits.
+
+### MODULE 11 — Recruitment Platform Recommendations
+
+Support:
+- LinkedIn.
+- Naukri.
+- Indeed.
+- Internshala.
+- Wellfound.
+- Foundit.
+- Glassdoor.
+
+Verify official URLs, audience, experience levels, job categories, advantages, limitations and pricing when available.
+
+Use Gemini to match the actual job with the verified platform catalog.
+
+Persist recommendations against the correct job ID.
+
+Never claim automatic job publishing without an actual authorized integration.
+
+### MODULE 12 — Shortlist & Hiring Pipeline
+
+Stages:
+
+Uploaded → Analyzed → Shortlisted → Interview → Selected / Declined.
+
+Support:
+- Status updates.
+- Recruiter notes.
+- Note previews.
+- History.
+- Search.
+- Filters.
+- Candidate details.
+- Shortlist management.
+- Persistence.
+
+### MODULE 13 — AI Interview Questions
+
+Support:
+- Candidate-specific questions.
+- Job-specific questions.
+- Technical questions.
+- Behavioral questions.
+- Beginner, Intermediate and Advanced difficulty.
+- Explanation of why each question is asked.
+- Regeneration.
+- Persistent question sets.
+
+### MODULE 14 — AI Email Draft Generator
+
+Support:
+1. Initial outreach.
+2. Shortlisting confirmation.
+3. Rejection.
+4. Follow-up.
+
+Include:
+- Subject.
+- Editable body.
+- Candidate-specific information.
+- Job-specific information.
+- Copy.
+- Save.
+- Persistent drafts.
+
+Never automatically send emails.
+
+# PART 9 — FIX ALL PREVIOUS AUDIT FINDINGS
+
+Explicitly correct these previously identified problems:
+
+1. Missing Awaiting Review KPI.
+2. JobModal missing job status and responsibilities.
+3. Missing salary, benefits and score thresholds.
+4. Delete action without confirmation.
+5. Missing per-file upload progress.
+6. Missing batch history UI.
+7. Missing inline upload retry.
+8. CandidateDrawer omits extracted resume fields.
+9. Missing Further Review action.
+10. Compare button no-op from ShortlistPage.
+11. Candidate comparison omits gaps and confidence warnings.
+12. JobPostPage edit mode omits five fields.
+13. Rough JD and additional notes share state.
+14. No saved job-posting selector.
+15. Platform recommendations are not associated with jobId.
+16. Interview question difficulty and rationale are missing.
+17. Interview questions are not persisted.
+18. Shortlisting confirmation and follow-up email drafts are missing.
+19. Email drafts are not persisted.
+20. SettingsModal does not synchronize late-loaded profile information.
+21. Storage deletion errors are silently ignored.
+22. Large resume batches risk HTTP timeouts.
+23. Verify production startup compatibility.
+
+Do not claim these issues are fixed until their implementation and tests are verified.
+
+# PART 10 — BACKEND API AUDIT
+
+Preserve and verify:
+
+- POST /api/resumes/upload
+- POST /api/resumes/batch
+- POST /api/resumes/analyze
+- GET /api/jobs
+- POST /api/jobs
+- PUT /api/jobs/:id
+- DELETE /api/jobs/:id
+- GET /api/candidates
+- GET /api/candidates/:id
+- POST /api/candidates/compare
+- POST /api/candidates/:id/shortlist
+- PUT /api/candidates/:id/status
+- POST /api/ai/generate-jd
+- POST /api/ai/recommend-platforms
+- POST /api/ai/interview-questions
+- POST /api/ai/generate-email
+- GET /api/dashboard/analytics
+
+Also implement or verify the necessary supporting routes for:
+- Batch history.
+- Candidate notes.
+- Resume retry.
+- Interview question persistence.
+- Email draft persistence.
+- Job-posting persistence.
+
+Every protected route must verify the authenticated Supabase user.
+
+Never trust recruiter IDs supplied by the browser.
+
+# PART 11 — SECURITY AND RELIABILITY
+
+Verify:
+
+- Supabase RLS.
+- Recruiter data isolation.
+- Private resume storage.
+- Short-lived signed URLs.
+- File validation.
+- Input validation.
+- API rate limiting.
+- Secure Gemini calls.
+- Prompt-injection protection.
+- No exposed secrets.
+- No plaintext passwords.
+- Safe error logging.
+- Duplicate processing prevention.
+- Storage cleanup.
+- Recovery from partial batch failures.
+- Database consistency.
+- Safe deletion behavior.
+
+Do not silently ignore failed file deletion or database operations.
+
+For large batches, use reliable background or incremental processing rather than one excessively long HTTP request.
+
+# PART 12 — COMPLETE REAL-WORLD END-TO-END TESTING
+
+Test this complete workflow:
+
+1. Open the application.
+2. Register a new recruiter account.
+3. Validate email and password.
+4. Sign in.
+5. Verify profile information.
+6. Create a job opening.
+7. Save the job in Supabase.
+8. Open Resume Screener.
+9. Click the upload area.
+10. Verify the Windows file picker opens.
+11. Select multiple PDF and DOCX resumes.
+12. Upload the files.
+13. Verify individual upload progress.
+14. Parse actual resume content.
+15. Analyze candidates against the selected job.
+16. Calculate deterministic scores.
+17. Display candidate rankings.
+18. Open candidate details.
+19. Compare candidates.
+20. Shortlist candidates.
+21. Update pipeline stages.
+22. Generate interview questions.
+23. Save interview questions.
+24. Generate all four email draft types.
+25. Save email drafts.
+26. Generate a job description.
+27. Recommend recruitment platforms.
+28. Save recommendations against the selected job.
+29. Verify dashboard analytics.
+30. Refresh the browser.
+31. Confirm all data persists.
+32. Verify logout and login.
+33. Verify unauthorized users cannot access another recruiter's records.
+34. Test the complete sample demo workflow.
+35. Test mobile, tablet and desktop layouts.
+
+Also test:
+- Invalid email.
+- Weak registration password.
+- Password mismatch.
+- Wrong login credentials.
+- Missing Supabase credentials.
+- Gemini API failure.
+- Invalid PDF.
+- Invalid DOCX.
+- Oversized file.
+- Duplicate file.
+- Failed upload.
+- Failed analysis.
+- Empty database.
+- Network interruption.
+
+Mark tests as PASS only after execution.
+
+# PART 13 — FINAL AUDIT REPORT
+
+After implementation, provide:
+
+### A. Authentication
+Report registration, email validation, password security, login, reset and session results.
+
+### B. Resume Upload
+Report whether the Windows file picker opens, multiple uploads work, PDF/DOCX parsing succeeds and retry works.
+
+### C. Demo
+Report whether Load Sample Resumes completes the actual pipeline.
+
+### D. SQL and Database
+Report migration corrections, tables, indexes, foreign keys, RLS, Storage and live database verification.
+
+### E. All 14 Modules
+
+For each module provide:
+- UI status.
+- Backend status.
+- Database status.
+- Actual test status.
+- Remaining issues.
+
+Use:
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+
+### F. Files Modified
+List every source file and migration file changed, with a brief explanation.
+
+### G. Test Results
+Provide actual executed build, type-check, API, database and end-to-end test results.
+
+### H. Remaining Manual Actions
+Clearly identify anything that still requires action in Supabase Dashboard or Google AI Studio.
+
+### I. Final Project Readiness
+Classify the project as:
+- Not Ready.
+- Partially Ready.
+- Functionally Ready for Testing.
+- Ready for Deployment.
+
+Never mark the project Ready for Deployment if essential authentication, database, upload or AI workflows remain unverified.
+
+# FINAL INSTRUCTION
+
+Start by inspecting the existing project and identifying all current problems.
+
+Then repair the SQL migration, authentication, file picker, demo workflow, all 14 modules, backend integrations, database persistence and UI defects.
+
+Preserve the existing architecture and working functionality.
+
+Do not stop after changing the appearance of the application.
+
+**I want a real working HireFlow AI recruitment product, not just a visually complete dashboard. Every visible feature must perform its actual advertised operation, and all critical workflows must be verified before declaring the project complete.**
